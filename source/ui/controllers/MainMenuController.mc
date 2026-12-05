@@ -85,7 +85,7 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         else if (id == :Settings) {
 
             Ui.pushView(
-                new $.Rez.Menus.SettingsMenu(), 
+                new $.Rez.Menus.SettingsMenu(),
                 new $.SettingsMenuController(_state), 
                 _transition
             );

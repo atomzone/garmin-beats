@@ -16,10 +16,10 @@ class SettingsMenuController extends Ui.Menu2InputDelegate {
 
         if (id == :Playback) {
             // (speed, quality, autoplay)
-        } else if (id == :Storage) {
+        } else if (id == :Resources) {
             Ui.pushView(
-                new StorageMenuView(_state),
-                new StorageMenuController(_state.getTrackCount()),
+                new ResourcesMenuView(_state),
+                new ResourcesMenuController(_state.getTrackCount()),
                 Ui.SLIDE_IMMEDIATE
             );
         } else if (id == :Donate) {

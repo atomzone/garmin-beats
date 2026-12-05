@@ -39,8 +39,8 @@
     <!-- <string id="PlaybackLabel">Playback</string> -->
     <!-- <string id="PlaybackDesc">Audio and playback options</string> -->
 
-    <string id="StorageLabel">Storage</string>
-    <string id="StorageDesc">Downloaded tracks and storage</string>
+    <string id="ResourcesLabel">Resources</string>
+    <string id="ResourcesDesc">Cache and device memory</string>
 
     <!-- <string id="DonateLabel">Donate</string> -->
     <!-- <string id="DonateDesc">Support development</string> -->
@@ -49,6 +49,8 @@
     <string id="DeleteLabel">Delete ($1$)</string>
     <string id="DeleteDesc">Remove downloaded tracks</string>
 
-    <!-- <string id="CapacityLabel">Capacity</string> -->
-    <!-- <string id="CapacityDesc">Available space</string> -->
+    <string id="CapacityLabel">Media Cache</string>
+    <string id="CapacityDesc">$1$ KB / $2$.$3$ GB</string>
+    <string id="DeviceMemoryLabel">Device Memory</string>
+    <string id="DeviceMemoryDesc">$1$ KB / $2$ KB</string>
 </strings>

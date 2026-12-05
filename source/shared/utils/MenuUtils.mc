@@ -24,6 +24,19 @@ class MenuUtils {
         menu.updateItem(item, index);
     }
 
+    static function setMenuItemSubLabel(menu as Ui.Menu2, id as Symbol, subLabel as String) as Void {
+        var index = menu.findItemById(id);
+
+        if (index < 0) {
+            return;
+        }
+
+        var item = menu.getItem(index) as Ui.MenuItem;
+
+        item.setSubLabel(subLabel);
+        menu.updateItem(item, index);
+    }
+
     static function getMenuItems(menu as Ui.Menu2) as Array<Ui.MenuItem> {
         var index = 0;
         var menuItems = [] as Array<Ui.MenuItem>;
@@ -54,4 +67,3 @@ class MenuUtils {
         return menu;
     }
 }
-

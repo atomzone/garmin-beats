@@ -3,7 +3,7 @@
     xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
 
     <!-- <menu-item id="Playback" label="@Strings.PlaybackLabel" subLabel="@Strings.PlaybackDesc"/> -->
-    <menu-item id="Storage" label="@Strings.StorageLabel" subLabel="@Strings.StorageDesc"/>
+    <menu-item id="Resources" label="@Strings.ResourcesLabel" subLabel="@Strings.ResourcesDesc"/>
     <!-- <menu-item id="Donate" label="@Strings.DonateLabel" subLabel="@Strings.DonateDesc"/> -->
 
 </menu2>
