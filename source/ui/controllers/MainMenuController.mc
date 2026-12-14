@@ -75,6 +75,14 @@ class MainMenuController extends Ui.Menu2InputDelegate {
             _overlay.begin(:GetPlaylists, "Fetching Wh playlists");
             loader.fetchPlaylists(method(:displayPlaylists));
         }
+        else if (id == :PlaylistSources) {
+            var sources = $.am().configuration().getPlaylistSources();
+            Ui.pushView(
+                new PlaylistSourceMenuView(sources),
+                new PlaylistSourceController(sources),
+                _transition
+            );
+        }
         else if (id == :GetTracks) {
             var loader = new AudioResourceLoader("https://atomzone.github.io/static/tracks.json");
 

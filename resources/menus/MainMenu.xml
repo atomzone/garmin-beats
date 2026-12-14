@@ -11,6 +11,7 @@
     <menu-item id="Library" label="@Strings.LibraryLabel" subLabel="@Strings.LibraryDesc"/>
     <menu-item id="GetGhPlaylists" label="GitHub Playlists" subLabel="Browse and fetch github playlists"/>
     <menu-item id="GetWhPlaylists" label="Webhook Playlists" subLabel="Browse and fetch webhook playlists"/>
+    <menu-item id="PlaylistSources" label="@Strings.PlaylistSourcesLabel" subLabel="@Strings.PlaylistSourcesDesc"/>
     <menu-item id="GetTracks" label="@Strings.GetTracksLabel" subLabel="@Strings.GetTracksDesc"/>
     <menu-item id="Settings" label="@Strings.SettingsLabel" subLabel="@Strings.SettingsDesc"/>
     <menu-item id="Logs" label="Logs" subLabel="View the system logs"/>

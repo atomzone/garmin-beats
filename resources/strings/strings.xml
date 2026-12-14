@@ -21,6 +21,8 @@
 
     <string id="GetTracksLabel">Get Tracks</string>
     <string id="GetTracksDesc">Add new content</string>
+    <string id="PlaylistSourcesLabel">Playlist Collections</string>
+    <string id="PlaylistSourcesDesc">Browse configured playlist catalogs</string>
 
     <string id="SettingsLabel">Settings</string>
     <string id="SettingsDesc">Manage behaviour and storage</string>
@@ -41,6 +43,8 @@
 
     <string id="ResourcesLabel">Resources</string>
     <string id="ResourcesDesc">Cache and device memory</string>
+    <string id="RefreshConfigLabel">Refresh Config</string>
+    <string id="RefreshConfigDesc">Fetch the latest remote settings</string>
 
     <!-- <string id="DonateLabel">Donate</string> -->
     <!-- <string id="DonateDesc">Support development</string> -->

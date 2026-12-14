@@ -15,7 +15,7 @@ class AppEntry extends App.AudioContentProviderApp {
     function initialize() {
         App.AudioContentProviderApp.initialize();
 
-        _am = new ApplicationManager();
+        am();
         _state = new AppState();
     }
 
@@ -70,6 +70,7 @@ class AppEntry extends App.AudioContentProviderApp {
     }
 }
 
+// AppEntry primes the manager through this function; the null check is the lazy fallback.
 function am() as ApplicationManager {
     if (_am == null) {
         _am = new ApplicationManager();

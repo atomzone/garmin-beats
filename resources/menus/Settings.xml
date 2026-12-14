@@ -4,6 +4,7 @@
 
     <!-- <menu-item id="Playback" label="@Strings.PlaybackLabel" subLabel="@Strings.PlaybackDesc"/> -->
     <menu-item id="Resources" label="@Strings.ResourcesLabel" subLabel="@Strings.ResourcesDesc"/>
+    <menu-item id="RefreshConfig" label="@Strings.RefreshConfigLabel" subLabel="@Strings.RefreshConfigDesc"/>
     <!-- <menu-item id="Donate" label="@Strings.DonateLabel" subLabel="@Strings.DonateDesc"/> -->
 
 </menu2>
