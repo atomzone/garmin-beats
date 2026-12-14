@@ -16,7 +16,9 @@ class ApplicationManager {
             new StorageLogWriter(_logStore)
         ]);
 
-        _logStore.clear();
+        // Preserve logs across app restarts for debugging purposes
+        // TODO: Add App config setting (remote deploy)
+        // _logStore.clear(); 
         _logger.info("ApplicationManager initialized", { "version" => _version });
 
         // Storage review
