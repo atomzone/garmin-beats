@@ -315,7 +315,7 @@ class HttpRequest {
 
         switch (responseCode) {
             case 0:
-                return "An unknown error has occurred"; // UNKNOWN_ERROR
+                return "No response. Check connection"; // UNKNOWN_ERROR
 
             // BLE errors
             case -1:
