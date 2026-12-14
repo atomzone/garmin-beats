@@ -15,12 +15,11 @@ class LogMenuController extends Ui.Menu2InputDelegate {
 
         System.println("[LogMenuController] Selected log entry: " + message);
 
-        var request = new MantleDb("my-playlists/test");
-        request.write({ 
+        var request = new MantleDb("my-playlists");
+        request.write("test", {
             "date" => Time.now().value(),
             "logs" => _entries 
         });
-        // request.read(method(:onReadCallback));
     }
 
     function onReadCallback(result as Object?, error as String?) as Void {
