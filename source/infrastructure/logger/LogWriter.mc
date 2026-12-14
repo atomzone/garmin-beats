@@ -24,6 +24,7 @@ class StorageLogWriter {
     }
 
     function getMinimumLevel() as LogEntry.LogLevel {
+        // TODO: Add App setting (allows client specified log level reporting)
         return LogEntry.INFO;
     }
 
