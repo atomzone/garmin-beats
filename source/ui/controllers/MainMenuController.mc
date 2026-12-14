@@ -101,8 +101,6 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         // push logs view
         else if (id == :Logs) {
             var logs = $.am().getLogs();
-            System.println(logs);
-
             var view;
 
             try {
