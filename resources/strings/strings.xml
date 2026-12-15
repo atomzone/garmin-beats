@@ -21,8 +21,8 @@
 
     <string id="GetTracksLabel">Get Tracks</string>
     <string id="GetTracksDesc">Add new content</string>
-    <string id="PlaylistSourcesLabel">Playlist Collections</string>
-    <string id="PlaylistSourcesDesc">Browse configured playlist catalogs</string>
+    <string id="PlaylistSourcesLabel">Playlists</string>
+    <string id="PlaylistSourcesDesc">Browse playlist sources</string>
 
     <string id="SettingsLabel">Settings</string>
     <string id="SettingsDesc">Manage behaviour and storage</string>

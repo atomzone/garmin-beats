@@ -70,12 +70,6 @@ class MainMenuController extends Ui.Menu2InputDelegate {
             _overlay.begin(:GetPlaylists, "Fetching Gh playlists");
             loader.fetchPlaylists(method(:displayPlaylists));
         } 
-        else if (id == :GetWhPlaylists) {
-            var loader = new AudioResourceLoader("https://webhook.site/57d0ad3b-fbcb-4d6b-ae5b-5d4276d97a0a");
-
-            _overlay.begin(:GetPlaylists, "Fetching Wh playlists");
-            loader.fetchPlaylists(method(:displayPlaylists));
-        }
         else if (id == :PlaylistSources) {
             var sources = $.am().configuration().getPlaylistSources();
             Ui.pushView(
