@@ -70,11 +70,11 @@ class MainMenuController extends Ui.Menu2InputDelegate {
             _overlay.begin(:GetPlaylists, "Fetching Gh playlists");
             loader.fetchPlaylists(method(:displayPlaylists));
         } 
-        else if (id == :PlaylistSources) {
-            var sources = $.am().configuration().getPlaylistSources();
+        else if (id == :PlaylistProviders) {
+            var providers = $.am().configuration().getPlaylistProviders();
             Ui.pushView(
-                new PlaylistSourceMenuView(sources),
-                new PlaylistSourceController(sources),
+                new PlaylistProviderMenuView(providers),
+                new PlaylistProviderController(providers),
                 _transition
             );
         }

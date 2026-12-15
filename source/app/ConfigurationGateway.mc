@@ -22,8 +22,8 @@ class ConfigurationGateway {
         return _configuration.getLogLevel();
     }
 
-    function getPlaylistSources() as Array<PlaylistSource> {
-        return _configuration.getPlaylistSources();
+    function getPlaylistProviders() as Array<PlaylistProvider> {
+        return _configuration.getPlaylistProviders();
     }
 
     function getActiveConfigVersion() as String? {
@@ -86,17 +86,17 @@ class ConfigurationGateway {
         var resource = App.loadResource($.Rez.JsonData.DefaultConfiguration);
         var defaults = resource as Dictionary;
         var logLevel = defaults["logLevel"] as Number;
-        var rawSources = defaults["playlistSources"] as Array<PlaylistSourceType>;
-        var sources = [] as Array<PlaylistSource>;
+        var rawProviders = defaults["playlistProviders"] as Array<PlaylistProviderType>;
+        var providers = [] as Array<PlaylistProvider>;
 
-        for (var index = 0; index < rawSources.size(); index++) {
-            sources.add(new PlaylistSource(rawSources[index]));
+        for (var index = 0; index < rawProviders.size(); index++) {
+            providers.add(new PlaylistProvider(rawProviders[index]));
         }
 
         return ApplicationConfiguration.fromDefaults({
             "configVersion" => null,
             "logLevel" => logLevel,
-            "playlistSources" => sources
+            "playlistProviders" => providers
         } as ApplicationConfigurationType);
     }
 }

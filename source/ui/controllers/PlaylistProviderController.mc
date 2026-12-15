@@ -1,14 +1,14 @@
 using Toybox.WatchUi as Ui;
 import Toybox.Lang;
 
-class PlaylistSourceController extends Ui.Menu2InputDelegate {
+class PlaylistProviderController extends Ui.Menu2InputDelegate {
 
-    private var _sources as Array<PlaylistSource>;
+    private var _providers as Array<PlaylistProvider>;
     private var _overlay as LoadingOverlayController;
 
-    function initialize(sources as Array<PlaylistSource>) {
+    function initialize(providers as Array<PlaylistProvider>) {
         Ui.Menu2InputDelegate.initialize();
-        _sources = sources;
+        _providers = providers;
         _overlay = new LoadingOverlayController(
             new Ui.ProgressBar("Fetching playlists", null)
         );
@@ -16,29 +16,29 @@ class PlaylistSourceController extends Ui.Menu2InputDelegate {
 
     function onSelect(item as Ui.MenuItem) as Void {
         var index = item.getId();
-        if (!(index instanceof Number) || index < 0 || index >= _sources.size()) {
-            $.am().logger().error("[PlaylistSourceController] Invalid source selection", {
+        if (!(index instanceof Number) || index < 0 || index >= _providers.size()) {
+            $.am().logger().error("[PlaylistProviderController] Invalid provider selection", {
                 "id" => index
             });
-            MessageUtils.show("Source unavailable", "Select a playlist source again");
+            MessageUtils.show("Provider unavailable", "Select a playlist provider again");
             return;
         }
 
-        fetchSource(_sources[index as Number]);
+        fetchPlaylistsFromProvider(_providers[index as Number]);
     }
 
-    function fetchSource(source as PlaylistSource) as Void {
-        _overlay.begin(:PlaylistSource, "Fetching " + source.getTitle());
-        new AudioResourceLoader(source.getUrl()).fetchPlaylists(
+    function fetchPlaylistsFromProvider(provider as PlaylistProvider) as Void {
+        _overlay.begin(:PlaylistProvider, "Fetching " + provider.getTitle());
+        new AudioResourceLoader(provider.getUrl()).fetchPlaylists(
             method(:onPlaylistsLoaded)
         );
     }
 
     function onPlaylistsLoaded(result as Object?, error as String?) as Void {
-        _overlay.end(:PlaylistSource);
+        _overlay.end(:PlaylistProvider);
 
         if (error != null) {
-            $.am().logger().warn("[PlaylistSourceController] Fetch failed", {
+            $.am().logger().warn("[PlaylistProviderController] Fetch failed", {
                 "error" => error
             });
             MessageUtils.show("Trail blocked", error);

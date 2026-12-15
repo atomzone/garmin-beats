@@ -3,14 +3,14 @@ import Toybox.Lang;
 typedef ApplicationConfigurationType as {
     "configVersion" as String?,
     "logLevel" as Number,
-    "playlistSources" as Array<PlaylistSource>
+    "playlistProviders" as Array<PlaylistProvider>
 };
 
 typedef StoredApplicationConfigurationType as {
     "storageVersion" as Number,
     "configVersion" as String?,
     "logLevel" as Number?,
-    "playlistSources" as Array<PlaylistSourceType>
+    "playlistProviders" as Array<PlaylistProviderType>
 };
 
 class ApplicationConfiguration {
@@ -31,19 +31,16 @@ class ApplicationConfiguration {
         data as StoredApplicationConfigurationType,
         defaults as ApplicationConfiguration
     ) as ApplicationConfiguration {
-        var sources = [] as Array<PlaylistSource>;
-        var storedSources = data["playlistSources"] as Array<PlaylistSourceType>;
-        for (var index = 0; index < storedSources.size(); index++) {
-            sources.add(new PlaylistSource(storedSources[index]));
+        var storedProviders = data["playlistProviders"] as Array<PlaylistProviderType>;
+        var providers = [] as Array<PlaylistProvider>;
+        for (var index = 0; index < storedProviders.size(); index++) {
+            providers.add(new PlaylistProvider(storedProviders[index]));
         }
 
-        var storedLogLevel = data["logLevel"];
         return new ApplicationConfiguration({
             "configVersion" => data["configVersion"],
-            "logLevel" => storedLogLevel == null
-                ? defaults.getLogLevel()
-                : storedLogLevel as Number,
-            "playlistSources" => sources
+            "logLevel" => data["logLevel"] as Number,
+            "playlistProviders" => providers
         } as ApplicationConfigurationType);
     }
 
@@ -53,9 +50,9 @@ class ApplicationConfiguration {
             "logLevel" => snapshot.hasLogLevel()
                 ? snapshot.getLogLevel() as Number
                 : _data["logLevel"],
-            "playlistSources" => snapshot.hasPlaylistSources()
-                ? snapshot.getPlaylistSources()
-                : getPlaylistSources()
+            "playlistProviders" => snapshot.hasPlaylistProviders()
+                ? snapshot.getPlaylistProviders()
+                : getPlaylistProviders()
         } as ApplicationConfigurationType);
     }
 
@@ -67,23 +64,23 @@ class ApplicationConfiguration {
         return _data["logLevel"] as Number;
     }
 
-    function getPlaylistSources() as Array<PlaylistSource> {
-        var sources = _data["playlistSources"] as Array<PlaylistSource>;
-        return sources.slice(0, sources.size());
+    function getPlaylistProviders() as Array<PlaylistProvider> {
+        var providers = _data["playlistProviders"] as Array<PlaylistProvider>;
+        return providers.slice(0, providers.size());
     }
 
     function serialize() as StoredApplicationConfigurationType {
-        var sources = [] as Array<PlaylistSourceType>;
-        var playlistSources = _data["playlistSources"] as Array<PlaylistSource>;
-        for (var index = 0; index < playlistSources.size(); index++) {
-            sources.add(playlistSources[index].serialize());
+        var providers = [] as Array<PlaylistProviderType>;
+        var playlistProviders = _data["playlistProviders"] as Array<PlaylistProvider>;
+        for (var index = 0; index < playlistProviders.size(); index++) {
+            providers.add(playlistProviders[index].serialize());
         }
 
         return {
             "storageVersion" => STORAGE_VERSION,
             "configVersion" => _data["configVersion"],
             "logLevel" => _data["logLevel"],
-            "playlistSources" => sources
+            "playlistProviders" => providers
         } as StoredApplicationConfigurationType;
     }
 

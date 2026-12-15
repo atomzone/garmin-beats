@@ -1,6 +1,6 @@
 {
   "logLevel": 1,
-  "playlistSources": [
+  "playlistProviders": [
     {
       "id": "public-samples",
       "title": "GitHub Playlists",
