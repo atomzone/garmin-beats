@@ -40,16 +40,15 @@ class RemoteConfigClient {
             return;
         }
 
-        var snapshot = RemoteConfigSnapshot.parse(response[:data]);
-        if (snapshot == null) {
-            var validationError = RemoteConfigSnapshot.validationError(response[:data]);
+        var result = RemoteConfigSnapshot.parse(response[:data]);
+        if (result["snapshot"] == null) {
             _logger.warn("[RemoteConfigClient] Invalid response schema", {
-                "error" => validationError
+                "error" => result["error"]
             });
-            callback.invoke(null, validationError);
+            callback.invoke(null, result["error"]);
             return;
         }
 
-        callback.invoke(snapshot, null);
+        callback.invoke(result["snapshot"] as RemoteConfigSnapshot, null);
     }
 }

@@ -1,0 +1,11 @@
+{
+  "logLevel": 1,
+  "playlistSources": [
+    {
+      "id": "public-samples",
+      "title": "Public playlists",
+      "description": "Free sample playlists",
+      "url": "https://atomzone.github.io/static/playlists.json"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ class ConfigurationGateway {
     private var _remoteConfig as RemoteConfigClient;
     private var _store as ApplicationConfigurationStore;
     private var _configuration as ApplicationConfiguration;
+    private var _defaultConfiguration as ApplicationConfiguration;
     private var _refreshCallback as RemoteConfigCallbackType?;
     private var _logger as Logger;
 
@@ -13,14 +14,12 @@ class ConfigurationGateway {
         _store = store;
         _logger = logger;
         _remoteConfig = new RemoteConfigClient(logger);
+        _defaultConfiguration = loadDefaultConfiguration();
         _configuration = loadConfiguration();
     }
 
-    function getRemoteLogLevel(defaultValue as Number) as Number {
-        var logLevel = _configuration.getLogLevel();
-        return logLevel != null
-            ? logLevel
-            : defaultValue;
+    function getLogLevel() as Number {
+        return _configuration.getLogLevel();
     }
 
     function getPlaylistSources() as Array<PlaylistSource> {
@@ -49,7 +48,7 @@ class ConfigurationGateway {
         _refreshCallback = null;
 
         if (error == null && snapshot != null) {
-            var updatedConfiguration = _configuration.applyRemote(snapshot);
+            var updatedConfiguration = _defaultConfiguration.applySnapshot(snapshot);
             if (!_store.save(updatedConfiguration)) {
                 _logger.error("[ConfigurationGateway] Failed to save configuration", {
                     "configVersion" => snapshot.getConfigVersion()
@@ -73,67 +72,31 @@ class ConfigurationGateway {
 
     private function loadConfiguration() as ApplicationConfiguration {
         var storedValue = _store.load();
-        if (storedValue instanceof Dictionary) {
-            var storedDictionary = storedValue as Dictionary;
-            if (storedDictionary.hasKey("storageVersion") &&
-                storedDictionary["storageVersion"] == ApplicationConfiguration.STORAGE_VERSION) {
-                return ApplicationConfiguration.fromStorage(
-                    storedValue as ApplicationConfigurationType
-                );
-            }
+        if (storedValue == null) {
+            return _defaultConfiguration;
         }
 
-        var defaultConfiguration = ApplicationConfiguration.fromDefaults(
-            loadDefaultPlaylistSources()
+        return ApplicationConfiguration.fromStorage(
+            storedValue as StoredApplicationConfigurationType,
+            _defaultConfiguration
         );
-        if (storedValue != null) {
-            var legacySnapshot = RemoteConfigSnapshot.parse(storedValue);
-            if (legacySnapshot != null) {
-                defaultConfiguration = defaultConfiguration.applyRemote(legacySnapshot);
-            } else {
-                _logger.warn(
-                    "[ConfigurationGateway] Ignoring invalid stored configuration",
-                    null
-                );
-            }
-        }
-
-        if (!_store.save(defaultConfiguration)) {
-            _logger.error(
-                "[ConfigurationGateway] Failed to persist default configuration",
-                null
-            );
-        }
-
-        return defaultConfiguration;
     }
 
-    private function loadDefaultPlaylistSources() as Array<PlaylistSource> {
-        var resource = App.loadResource($.Rez.JsonData.DefaultPlaylistSources);
+    private function loadDefaultConfiguration() as ApplicationConfiguration {
+        var resource = App.loadResource($.Rez.JsonData.DefaultConfiguration);
+        var defaults = resource as Dictionary;
+        var logLevel = defaults["logLevel"] as Number;
+        var rawSources = defaults["playlistSources"] as Array<PlaylistSourceType>;
         var sources = [] as Array<PlaylistSource>;
 
-        if (!(resource instanceof Array)) {
-            _logger.error(
-                "[ConfigurationGateway] Invalid default playlist source resource",
-                null
-            );
-            return sources;
-        }
-
-        var rawSources = resource as Array;
         for (var index = 0; index < rawSources.size(); index++) {
-            var source = PlaylistSource.parse(rawSources[index] as Object?);
-            if (source == null) {
-                _logger.error(
-                    "[ConfigurationGateway] Invalid default playlist source",
-                    { "index" => index }
-                );
-                return [] as Array<PlaylistSource>;
-            }
-
-            sources.add(source);
+            sources.add(new PlaylistSource(rawSources[index]));
         }
 
-        return sources;
+        return ApplicationConfiguration.fromDefaults({
+            "configVersion" => null,
+            "logLevel" => logLevel,
+            "playlistSources" => sources
+        } as ApplicationConfigurationType);
     }
 }

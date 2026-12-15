@@ -1,4 +1,3 @@
-using Toybox.Application as App;
 using Toybox.Media as Media;
 using Toybox.WatchUi as Ui;
 import Toybox.Lang;
@@ -64,7 +63,9 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         } 
         // fetch playlist.json and build navigation
         else if (id == :GetGhPlaylists) {
-            var loader = new AudioResourceLoader(getPlaylistUrl());
+            var loader = new AudioResourceLoader(
+                "https://atomzone.github.io/static/playlists.json"
+            );
 
             _overlay.begin(:GetPlaylists, "Fetching Gh playlists");
             loader.fetchPlaylists(method(:displayPlaylists));
@@ -157,11 +158,4 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         );
     }
 
-    private function getPlaylistUrl() as String {
-        try {
-            return App.Properties.getValue("playlistSourceUrl") as String;
-        } catch (e) {
-            return "https://atomzone.github.io/static/playlists.json";
-        }
-    }
 }

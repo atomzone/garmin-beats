@@ -1,6 +1,12 @@
 import Toybox.Lang;
 
 typedef ApplicationConfigurationType as {
+    "configVersion" as String?,
+    "logLevel" as Number,
+    "playlistSources" as Array<PlaylistSource>
+};
+
+typedef StoredApplicationConfigurationType as {
     "storageVersion" as Number,
     "configVersion" as String?,
     "logLevel" as Number?,
@@ -11,77 +17,74 @@ class ApplicationConfiguration {
 
     static const STORAGE_VERSION as Number = 1;
 
-    private var _configVersion as String?;
-    private var _logLevel as Number?;
-    private var _playlistSources as Array<PlaylistSource>;
+    private var _data as ApplicationConfigurationType;
 
-    function initialize(
-        configVersion as String?,
-        logLevel as Number?,
-        playlistSources as Array<PlaylistSource>
-    ) {
-        _configVersion = configVersion;
-        _logLevel = logLevel;
-        _playlistSources = playlistSources;
+    function initialize(data as ApplicationConfigurationType) {
+        _data = data;
     }
 
-    static function fromDefaults(
-        playlistSources as Array<PlaylistSource>
+    static function fromDefaults(data as ApplicationConfigurationType) as ApplicationConfiguration {
+        return new ApplicationConfiguration(data);
+    }
+
+    static function fromStorage(
+        data as StoredApplicationConfigurationType,
+        defaults as ApplicationConfiguration
     ) as ApplicationConfiguration {
-        return new ApplicationConfiguration(null, null, playlistSources);
-    }
-
-    static function fromStorage(data as ApplicationConfigurationType) as ApplicationConfiguration {
         var sources = [] as Array<PlaylistSource>;
         var storedSources = data["playlistSources"] as Array<PlaylistSourceType>;
         for (var index = 0; index < storedSources.size(); index++) {
             sources.add(new PlaylistSource(storedSources[index]));
         }
 
-        return new ApplicationConfiguration(
-            data["configVersion"],
-            data["logLevel"],
-            sources
-        );
+        var storedLogLevel = data["logLevel"];
+        return new ApplicationConfiguration({
+            "configVersion" => data["configVersion"],
+            "logLevel" => storedLogLevel == null
+                ? defaults.getLogLevel()
+                : storedLogLevel as Number,
+            "playlistSources" => sources
+        } as ApplicationConfigurationType);
     }
 
-    function applyRemote(snapshot as RemoteConfigSnapshot) as ApplicationConfiguration {
-        var remoteLogLevel = snapshot.getLogLevel();
-        var logLevel = remoteLogLevel == null ? _logLevel : remoteLogLevel;
-        var sources = new PlaylistSourceCatalog(_playlistSources)
-            .merge(snapshot.getPlaylistSources());
-
-        return new ApplicationConfiguration(
-            snapshot.getConfigVersion(),
-            logLevel,
-            sources
-        );
+    function applySnapshot(snapshot as RemoteConfigSnapshot) as ApplicationConfiguration {
+        return new ApplicationConfiguration({
+            "configVersion" => snapshot.getConfigVersion(),
+            "logLevel" => snapshot.hasLogLevel()
+                ? snapshot.getLogLevel() as Number
+                : _data["logLevel"],
+            "playlistSources" => snapshot.hasPlaylistSources()
+                ? snapshot.getPlaylistSources()
+                : getPlaylistSources()
+        } as ApplicationConfigurationType);
     }
 
     function getConfigVersion() as String? {
-        return _configVersion;
+        return _data["configVersion"];
     }
 
-    function getLogLevel() as Number? {
-        return _logLevel;
+    function getLogLevel() as Number {
+        return _data["logLevel"] as Number;
     }
 
     function getPlaylistSources() as Array<PlaylistSource> {
-        return _playlistSources.slice(0, _playlistSources.size());
+        var sources = _data["playlistSources"] as Array<PlaylistSource>;
+        return sources.slice(0, sources.size());
     }
 
-    function serialize() as ApplicationConfigurationType {
+    function serialize() as StoredApplicationConfigurationType {
         var sources = [] as Array<PlaylistSourceType>;
-        for (var index = 0; index < _playlistSources.size(); index++) {
-            sources.add(_playlistSources[index].serialize());
+        var playlistSources = _data["playlistSources"] as Array<PlaylistSource>;
+        for (var index = 0; index < playlistSources.size(); index++) {
+            sources.add(playlistSources[index].serialize());
         }
 
         return {
             "storageVersion" => STORAGE_VERSION,
-            "configVersion" => _configVersion,
-            "logLevel" => _logLevel,
+            "configVersion" => _data["configVersion"],
+            "logLevel" => _data["logLevel"],
             "playlistSources" => sources
-        };
+        } as StoredApplicationConfigurationType;
     }
 
 }

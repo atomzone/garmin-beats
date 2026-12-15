@@ -15,4 +15,8 @@ class ApplicationConfigurationStore {
             configuration.serialize() as Storage.ValueType
         );
     }
+
+    function clear() as Void {
+        StorageManager.remove(STORAGE_KEY);
+    }
 }

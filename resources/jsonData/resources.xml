@@ -1,3 +1,3 @@
 <resources>
-    <jsonData id="DefaultPlaylistSources" filename="defaultPlaylistSources.json"/>
+    <jsonData id="DefaultConfiguration" filename="defaultConfiguration.json"/>
 </resources>
