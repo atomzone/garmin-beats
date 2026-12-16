@@ -60,21 +60,7 @@ class MainMenuController extends Ui.Menu2InputDelegate {
                 _transition
             );
 
-        } 
-        // fetch playlist.json and build navigation
-        else if (id == :GetGhPlaylists) {
-            var provider = $.am().configuration().getContentProviderById("public-samples");
-            if (provider == null ||
-                !provider.getAction().equals(ContentProvider.FETCH_PLAYLISTS_ACTION)) {
-                $.am().logger().error("[MainMenuController] GitHub content provider unavailable", null);
-                MessageUtils.show("Provider unavailable", "GitHub playlists are not configured");
-                return;
-            }
-
-            _overlay.begin(:GetPlaylists, "Fetching playlists");
-            new AudioResourceLoader(provider.getUrl()).fetchPlaylists(method(:displayPlaylists));
-        } 
-        else if (id == :ContentProviders) {
+        } else if (id == :ContentProviders) {
             var providers = $.am().configuration().getContentProviders();
             Ui.pushView(
                 new ContentProviderMenuView(providers),
@@ -112,24 +98,6 @@ class MainMenuController extends Ui.Menu2InputDelegate {
                 _transition
             );
         }
-    }
-    
-    function displayPlaylists(result as Object?, error as String?) as Void {
-        _overlay.end(:GetPlaylists);
-
-        if (error != null) {
-            MessageUtils.show("Trail blocked", error);
-            $.am().logger().warn("[displayPlaylists]", { "error" => error });
-            return;
-        }
-
-        var playlists = result as Array<PlaylistResource>;
-        
-        Ui.pushView(
-            new PlaylistSyncView(playlists, AppStores.playlists.getIds()),
-            new PlaylistSyncController(playlists),
-            _transition
-        );
     }
 
 }
