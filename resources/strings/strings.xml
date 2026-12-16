@@ -19,10 +19,8 @@
     <string id="LibraryLabel">Library</string>
     <string id="LibraryDesc">Select tracks for playback</string>
 
-    <string id="GetTracksLabel">Get Tracks</string>
-    <string id="GetTracksDesc">Add new content</string>
-    <string id="PlaylistProvidersLabel">Playlist Providers</string>
-    <string id="PlaylistProvidersDesc">Browse playlist providers</string>
+    <string id="ContentProvidersLabel">Content Providers</string>
+    <string id="ContentProvidersDesc">Browse content providers</string>
 
     <string id="SettingsLabel">Settings</string>
     <string id="SettingsDesc">Manage behaviour and storage</string>

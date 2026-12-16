@@ -63,27 +63,25 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         } 
         // fetch playlist.json and build navigation
         else if (id == :GetGhPlaylists) {
-            var loader = new AudioResourceLoader(
-                "https://atomzone.github.io/static/playlists.json"
-            );
+            var provider = $.am().configuration().getContentProviderById("public-samples");
+            if (provider == null ||
+                !provider.getAction().equals(ContentProvider.FETCH_PLAYLISTS_ACTION)) {
+                $.am().logger().error("[MainMenuController] GitHub content provider unavailable", null);
+                MessageUtils.show("Provider unavailable", "GitHub playlists are not configured");
+                return;
+            }
 
-            _overlay.begin(:GetPlaylists, "Fetching Gh playlists");
-            loader.fetchPlaylists(method(:displayPlaylists));
+            _overlay.begin(:GetPlaylists, "Fetching playlists");
+            new AudioResourceLoader(provider.getUrl()).fetchPlaylists(method(:displayPlaylists));
         } 
-        else if (id == :PlaylistProviders) {
-            var providers = $.am().configuration().getPlaylistProviders();
+        else if (id == :ContentProviders) {
+            var providers = $.am().configuration().getContentProviders();
             Ui.pushView(
-                new PlaylistProviderMenuView(providers),
-                new PlaylistProviderController(providers),
+                new ContentProviderMenuView(providers),
+                new ContentProviderController(providers),
                 _transition
             );
         }
-        else if (id == :GetTracks) {
-            var loader = new AudioResourceLoader("https://atomzone.github.io/static/tracks.json");
-
-            _overlay.begin(:GetTracks, "Fetching tracks");
-            loader.fetchResources(method(:displayResources));
-        } 
         // push settings view
         else if (id == :Settings) {
 
@@ -116,24 +114,6 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         }
     }
     
-    function displayResources(result as Object?, error as String?) as Void {
-        _overlay.end(:GetTracks);
-
-        if (error != null) {
-            MessageUtils.show("Trail blocked", error);
-            $.am().logger().warn("[displayResources]", { "error" => error });
-            return;
-        }
-
-        var resources = result as Array<AudioResource>;
-
-        Ui.pushView(
-            new ResourceView(resources),
-            new ResourceInputController(resources),
-            _transition
-        );
-    }
-
     function displayPlaylists(result as Object?, error as String?) as Void {
         _overlay.end(:GetPlaylists);
 

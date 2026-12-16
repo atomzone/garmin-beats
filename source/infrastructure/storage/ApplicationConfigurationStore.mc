@@ -3,7 +3,7 @@ import Toybox.Lang;
 
 class ApplicationConfigurationStore {
 
-    private static const STORAGE_KEY as String = "REMOTE_CONFIG";
+    private static const STORAGE_KEY as String = "CONTENT_CONFIG";
 
     function load() as Storage.ValueType? {
         return StorageManager.load(STORAGE_KEY);

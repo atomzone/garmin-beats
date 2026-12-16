@@ -10,8 +10,7 @@
     <menu-item id="PlayAll" label="Play" subLabel="Play all tracks"/>
     <menu-item id="Library" label="@Strings.LibraryLabel" subLabel="@Strings.LibraryDesc"/>
     <menu-item id="GetGhPlaylists" label="GitHub Playlists" subLabel="Browse and fetch github playlists"/>
-    <menu-item id="PlaylistProviders" label="@Strings.PlaylistProvidersLabel" subLabel="@Strings.PlaylistProvidersDesc"/>
-    <menu-item id="GetTracks" label="@Strings.GetTracksLabel" subLabel="@Strings.GetTracksDesc"/>
+    <menu-item id="ContentProviders" label="@Strings.ContentProvidersLabel" subLabel="@Strings.ContentProvidersDesc"/>
     <menu-item id="Settings" label="@Strings.SettingsLabel" subLabel="@Strings.SettingsDesc"/>
     <menu-item id="Logs" label="Logs" subLabel="View the system logs"/>
 

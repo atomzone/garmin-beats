@@ -1,17 +1,32 @@
 {
   "logLevel": 1,
-  "playlistProviders": [
+  "contentProviders": [
     {
       "id": "public-samples",
       "title": "GitHub Playlists",
       "description": "Browse and fetch github playlists",
-      "url": "https://atomzone.github.io/static/playlists.json"
+      "action": "fetchPlaylists",
+      "arguments": {
+        "url": "https://atomzone.github.io/static/playlists.json"
+      }
     },
     {
       "id": "webhook-playlists",
       "title": "Webhook Playlists",
       "description": "Browse and fetch webhook playlists",
-      "url": "https://webhook.site/57d0ad3b-fbcb-4d6b-ae5b-5d4276d97a0a"
+      "action": "fetchPlaylists",
+      "arguments": {
+        "url": "https://webhook.site/57d0ad3b-fbcb-4d6b-ae5b-5d4276d97a0a"
+      }
+    },
+    {
+      "id": "public-tracks",
+      "title": "Get Tracks",
+      "description": "Browse and fetch tracks",
+      "action": "fetchTracks",
+      "arguments": {
+        "url": "https://atomzone.github.io/static/tracks.json"
+      }
     }
   ]
 }

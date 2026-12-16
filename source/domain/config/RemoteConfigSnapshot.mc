@@ -2,10 +2,10 @@ import Toybox.Lang;
 
 typedef RemoteConfigSettingsType as {
     "logLevel" as Number?,
-    "playlistProviders" as Array<PlaylistProviderType>?
+    "contentProviders" as Array<ContentProviderType>?
 };
 typedef RemoteConfigPayloadType as {
-    "schemaVersion" as Number, // Payload format version; currently 2.
+    "schemaVersion" as Number, // Payload format version; currently 1.
     "configVersion" as String, // Server-assigned identity of the applied config, e.g. "2025-01".
     "settings" as RemoteConfigSettingsType
 };
@@ -13,7 +13,7 @@ typedef RemoteConfigPayloadType as {
 typedef RemoteConfigSnapshotType as {
     "configVersion" as String,
     "logLevel" as Number?,
-    "playlistProviders" as Array<PlaylistProvider>?
+    "contentProviders" as ContentProviderCatalog?
 };
 
 typedef RemoteConfigParseResultType as {
@@ -23,7 +23,7 @@ typedef RemoteConfigParseResultType as {
 
 class RemoteConfigSnapshot {
 
-    static const SCHEMA_VERSION as Number = 2;
+    static const SCHEMA_VERSION as Number = 1;
 
     private var _data as RemoteConfigSnapshotType;
 
@@ -70,37 +70,37 @@ class RemoteConfigSnapshot {
             }
         }
 
-        var playlistProviders = null as Array<PlaylistProvider>?;
-        if (settings.hasKey("playlistProviders")) {
-            var rawProviders = settings["playlistProviders"];
+        var contentProviders = null as ContentProviderCatalog?;
+        if (settings.hasKey("contentProviders")) {
+            var rawProviders = settings["contentProviders"];
             if (!(rawProviders instanceof Array)) {
-                return failure("settings.playlistProviders must be an array");
+                return failure("settings.contentProviders must be an array");
             }
 
             var providers = rawProviders as Array;
-            var parsedProviders = [] as Array<PlaylistProvider>;
+            var parsedProviders = [] as Array<ContentProvider>;
             var providerIds = {} as Dictionary<String, Boolean>;
             for (var index = 0, limit = providers.size(); index < limit; index++) {
-                var provider = PlaylistProvider.parse(providers[index] as Object?);
+                var provider = ContentProvider.parse(providers[index] as Object?);
                 if (provider == null) {
-                    return failure("settings.playlistProviders contains an invalid provider");
+                    return failure("settings.contentProviders contains an invalid provider");
                 }
 
-                var parsedProvider = provider as PlaylistProvider;
+                var parsedProvider = provider as ContentProvider;
                 var providerId = parsedProvider.getId();
                 if (providerIds.hasKey(providerId)) {
-                    return failure("settings.playlistProviders contains duplicate IDs");
+                    return failure("settings.contentProviders contains duplicate IDs");
                 }
                 providerIds[providerId] = true;
                 parsedProviders.add(parsedProvider);
             }
-            playlistProviders = parsedProviders;
+            contentProviders = new ContentProviderCatalog(parsedProviders);
         }
 
         var snapshot = new RemoteConfigSnapshot({
             "configVersion" => response["configVersion"] as String,
             "logLevel" => logLevel,
-            "playlistProviders" => playlistProviders
+            "contentProviders" => contentProviders
         } as RemoteConfigSnapshotType);
         return {
             "snapshot" => snapshot,
@@ -127,16 +127,16 @@ class RemoteConfigSnapshot {
         return getLogLevel() != null;
     }
 
-    function hasPlaylistProviders() as Boolean {
-        return _data["playlistProviders"] != null;
+    function hasContentProviders() as Boolean {
+        return _data["contentProviders"] != null;
     }
 
-    function getPlaylistProviders() as Array<PlaylistProvider> {
-        var providers = _data["playlistProviders"] as Array<PlaylistProvider>?;
-        if (providers == null) {
-            return [] as Array<PlaylistProvider>;
+    function getContentProviders() as Array<ContentProvider> {
+        var catalog = _data["contentProviders"] as ContentProviderCatalog?;
+        if (catalog == null) {
+            return [] as Array<ContentProvider>;
         }
-        return providers.slice(0, providers.size());
+        return catalog.getProviders();
     }
 
 }

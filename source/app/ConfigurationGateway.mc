@@ -22,8 +22,12 @@ class ConfigurationGateway {
         return _configuration.getLogLevel();
     }
 
-    function getPlaylistProviders() as Array<PlaylistProvider> {
-        return _configuration.getPlaylistProviders();
+    function getContentProviders() as Array<ContentProvider> {
+        return _configuration.getContentProviders();
+    }
+
+    function getContentProviderById(id as String) as ContentProvider? {
+        return _configuration.getContentProviderById(id);
     }
 
     function getActiveConfigVersion() as String? {
@@ -77,8 +81,7 @@ class ConfigurationGateway {
         }
 
         return ApplicationConfiguration.fromStorage(
-            storedValue as StoredApplicationConfigurationType,
-            _defaultConfiguration
+            storedValue as StoredApplicationConfigurationType
         );
     }
 
@@ -86,17 +89,12 @@ class ConfigurationGateway {
         var resource = App.loadResource($.Rez.JsonData.DefaultConfiguration);
         var defaults = resource as Dictionary;
         var logLevel = defaults["logLevel"] as Number;
-        var rawProviders = defaults["playlistProviders"] as Array<PlaylistProviderType>;
-        var providers = [] as Array<PlaylistProvider>;
-
-        for (var index = 0, limit = rawProviders.size(); index < limit; index++) {
-            providers.add(new PlaylistProvider(rawProviders[index]));
-        }
+        var rawProviders = defaults["contentProviders"] as Array<ContentProviderType>;
 
         return ApplicationConfiguration.fromDefaults({
             "configVersion" => null,
             "logLevel" => logLevel,
-            "playlistProviders" => providers
+            "contentProviders" => ContentProviderCatalog.fromArray(rawProviders)
         } as ApplicationConfigurationType);
     }
 }
