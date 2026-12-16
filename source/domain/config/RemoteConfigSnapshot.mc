@@ -80,7 +80,7 @@ class RemoteConfigSnapshot {
             var providers = rawProviders as Array;
             var parsedProviders = [] as Array<PlaylistProvider>;
             var providerIds = {} as Dictionary<String, Boolean>;
-            for (var index = 0; index < providers.size(); index++) {
+            for (var index = 0, limit = providers.size(); index < limit; index++) {
                 var provider = PlaylistProvider.parse(providers[index] as Object?);
                 if (provider == null) {
                     return failure("settings.playlistProviders contains an invalid provider");

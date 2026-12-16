@@ -33,7 +33,7 @@ class PlaylistResource {
         });
         
         var tracks = raw["tracks"] as Array<AudioResourceType>;
-        for (var i = 0; i < tracks.size(); i++) {
+        for (var i = 0, limit = tracks.size(); i < limit; i++) {
             _tracks.add(new AudioResource(tracks[i]));
             _trackIds.add(_tracks[i].getChecksum());
         }
@@ -100,7 +100,7 @@ class PlaylistResource {
         var tracks = [];
         var artwork = getMetadata().getArtwork();
 
-        for (var i = 0; i < _tracks.size(); i++) {
+        for (var i = 0, limit = _tracks.size(); i < limit; i++) {
             tracks.add(_tracks[i].serialize());
         }
 

@@ -89,7 +89,7 @@ class ConfigurationGateway {
         var rawProviders = defaults["playlistProviders"] as Array<PlaylistProviderType>;
         var providers = [] as Array<PlaylistProvider>;
 
-        for (var index = 0; index < rawProviders.size(); index++) {
+        for (var index = 0, limit = rawProviders.size(); index < limit; index++) {
             providers.add(new PlaylistProvider(rawProviders[index]));
         }
 

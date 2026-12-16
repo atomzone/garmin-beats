@@ -33,7 +33,7 @@ class ApplicationConfiguration {
     ) as ApplicationConfiguration {
         var storedProviders = data["playlistProviders"] as Array<PlaylistProviderType>;
         var providers = [] as Array<PlaylistProvider>;
-        for (var index = 0; index < storedProviders.size(); index++) {
+        for (var index = 0, limit = storedProviders.size(); index < limit; index++) {
             providers.add(new PlaylistProvider(storedProviders[index]));
         }
 
@@ -72,7 +72,7 @@ class ApplicationConfiguration {
     function serialize() as StoredApplicationConfigurationType {
         var providers = [] as Array<PlaylistProviderType>;
         var playlistProviders = _data["playlistProviders"] as Array<PlaylistProvider>;
-        for (var index = 0; index < playlistProviders.size(); index++) {
+        for (var index = 0, limit = playlistProviders.size(); index < limit; index++) {
             providers.add(playlistProviders[index].serialize());
         }
 

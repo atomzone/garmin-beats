@@ -21,7 +21,7 @@ class SongEventDispatcher {
         songEvent as Media.SongEvent,
         playbackPosition as Number or Media.PlaybackPosition
     ) as Void {
-        for (var i = 0; i < _handlers.size(); i++) {
+        for (var i = 0, limit = _handlers.size(); i < limit; i++) {
             _handlers[i].invoke(
                 contentRefId,
                 songEvent,

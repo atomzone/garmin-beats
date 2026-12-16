@@ -11,7 +11,7 @@ class PlaylistProviderCatalog {
     function mergeProviders(overrides as Array<PlaylistProvider>) as Array<PlaylistProvider> {
         var providers = _providers.slice(0, _providers.size());
 
-        for (var overrideIndex = 0; overrideIndex < overrides.size(); overrideIndex++) {
+        for (var overrideIndex = 0, limit = overrides.size(); overrideIndex < limit; overrideIndex++) {
             var override = overrides[overrideIndex];
             var matchIndex = findProviderById(providers, override.getId());
 
@@ -29,7 +29,7 @@ class PlaylistProviderCatalog {
         providers as Array<PlaylistProvider>,
         id as String
     ) as Number {
-        for (var index = 0; index < providers.size(); index++) {
+        for (var index = 0, limit = providers.size(); index < limit; index++) {
             if (providers[index].getId().equals(id)) {
                 return index;
             }
