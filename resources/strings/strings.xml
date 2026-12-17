@@ -1,8 +1,11 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
-    <string id="AppName">gbeat</string>
+    <string id="AppName">FREQUENCY</string>
 
     <string id="configureSyncMessage">Configure\nSync</string>
     <string id="configurePlaybackMessage">Configure\nPlayback</string>
+
+    <!-- Buttons -->
+    <string id="LibraryButton">Library</string>
 
     <!-- Main Menu -->
     <string id="MainMenuTitle">Menu</string>
@@ -16,8 +19,8 @@
     <string id="LibraryLabel">Library</string>
     <string id="LibraryDesc">Select tracks for playback</string>
 
-    <string id="GetTracksLabel">Get Tracks</string>
-    <string id="GetTracksDesc">Add new content</string>
+    <string id="ContentProvidersLabel">Content Providers</string>
+    <string id="ContentProvidersDesc">Browse content providers</string>
 
     <string id="SettingsLabel">Settings</string>
     <string id="SettingsDesc">Manage behaviour and storage</string>
@@ -26,26 +29,30 @@
     <string id="AllTracksLabel">All Tracks</string>
     <string id="AllTracksDesc">Your downloaded collection</string>
 
-    <string id="ArtistsLabel">Artists</string>
-    <string id="ArtistsDesc">Grouped by artist</string>
+    <!-- <string id="ArtistsLabel">Artists</string> -->
+    <!-- <string id="ArtistsDesc">Grouped by artist</string> -->
 
-    <string id="LikedLabel">Liked</string>
-    <string id="LikedDesc">Saved tracks</string>
+    <!-- <string id="LikedLabel">Liked</string> -->
+    <!-- <string id="LikedDesc">Saved tracks</string> -->
 
     <!-- Settings -->
-    <string id="PlaybackLabel">Playback</string>
-    <string id="PlaybackDesc">Audio and playback options</string>
+    <!-- <string id="PlaybackLabel">Playback</string> -->
+    <!-- <string id="PlaybackDesc">Audio and playback options</string> -->
 
-    <string id="StorageLabel">Storage</string>
-    <string id="StorageDesc">Downloaded tracks and storage</string>
+    <string id="ResourcesLabel">Resources</string>
+    <string id="ResourcesDesc">Cache and device memory</string>
+    <string id="RefreshConfigLabel">Refresh Config</string>
+    <string id="RefreshConfigDesc">Fetch the latest remote settings</string>
 
-    <string id="DonateLabel">Donate</string>
-    <string id="DonateDesc">Support development</string>
+    <!-- <string id="DonateLabel">Donate</string> -->
+    <!-- <string id="DonateDesc">Support development</string> -->
 
     <!-- Storage -->
     <string id="DeleteLabel">Delete ($1$)</string>
     <string id="DeleteDesc">Remove downloaded tracks</string>
 
-    <string id="CapacityLabel">Capacity</string>
-    <string id="CapacityDesc">Available space</string>
+    <string id="CapacityLabel">Media Cache</string>
+    <string id="CapacityDesc">$1$ KB / $2$.$3$ GB</string>
+    <string id="DeviceMemoryLabel">Device Memory</string>
+    <string id="DeviceMemoryDesc">$1$ KB / $2$ KB</string>
 </strings>

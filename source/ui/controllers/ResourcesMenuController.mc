@@ -1,7 +1,7 @@
 using Toybox.WatchUi as Ui;
 import Toybox.Lang;
 
-class StorageMenuController extends Ui.Menu2InputDelegate {
+class ResourcesMenuController extends Ui.Menu2InputDelegate {
 
     private var _trackCount as Number;
 

@@ -7,26 +7,33 @@ class MantleDb {
         _namespace = namespace;
     }
 
-    public function write(output as Dictionary<Object, Object>) as Void {
-        var request = new HttpRequest("https://mantledb.sh/v2/" + _namespace, null, null);
+    public function write(
+        path as String?,
+        output as Dictionary<Object, Object>
+    ) as Void {
+        var request = new HttpRequest(getUrl(path), null, null);
 
         request.postJson(output);
     }
 
-    public function read(callback as ResultCallbackType) as Void {
+    public function read(
+        path as String?,
+        handler as HandlerType,
+        context as Object?
+    ) as Void {
         var request = new HttpRequest(
-            "https://mantledb.sh/v2/" + _namespace,
-            { :callback => callback }, 
-            method(:onResponseGetJson)
+            getUrl(path),
+            context,
+            handler
         );
 
         request.getJson(null);
     }
 
-    function onResponseGetJson(
-        response as ResponseType,
-        context as { :callback as ResultCallbackType }
-    ) as Void {
-        (context[:callback] as ResultCallbackType).invoke(response, null);
+    private function getUrl(path as String?) as String {
+        var url = "https://mantledb.sh/v2/" + _namespace;
+        return path == null || path.length() == 0
+            ? url
+            : url + "/" + path;
     }
 }

@@ -1,3 +1,4 @@
+using Toybox.Application as App;
 using Toybox.Time;
 using Toybox.Time.Gregorian;
 import Toybox.Lang;
@@ -7,6 +8,7 @@ class ApplicationManager {
     private var _version as String;
     private var _logger as Logger;
     private var _logStore as LimitedStore;
+    private var _configuration as ConfigurationGateway?;
 
     public function initialize() {
         _version = getTimestamp();
@@ -16,7 +18,9 @@ class ApplicationManager {
             new StorageLogWriter(_logStore)
         ]);
 
-        _logStore.clear();
+        // Preserve logs across app restarts for debugging purposes
+        // TODO: Add App config setting (remote deploy)
+        // _logStore.clear(); 
         _logger.info("ApplicationManager initialized", { "version" => _version });
 
         // Storage review
@@ -36,6 +40,18 @@ class ApplicationManager {
 
     public function logger() as Logger {
         return _logger;
+    }
+
+    public function configuration() as ConfigurationGateway {
+        if (_configuration == null) {
+            // Defer setup until first use so configuration-time logging can safely use $.am().
+            _configuration = new ConfigurationGateway(
+                new ApplicationConfigurationStore(),
+                _logger
+            );
+        }
+
+        return _configuration as ConfigurationGateway;
     }
 
     public function getLogs() as Array<StructuredLogType> {

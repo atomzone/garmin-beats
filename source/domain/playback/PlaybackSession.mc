@@ -47,6 +47,59 @@ class PlaybackSession {
         savePlaybackState();
     }
 
+    // Handles playback events that affect the persisted session state.
+    function handleSongEvent(
+        contentRefId as Object,
+        songEvent as Media.SongEvent,
+        playbackPosition as Number or Media.PlaybackPosition
+    ) as Void {
+
+        switch (songEvent) {
+            case Media.SONG_EVENT_SKIP_NEXT:
+            case Media.SONG_EVENT_SKIP_PREVIOUS:
+                onTrackChanged();
+                break;
+
+            case Media.SONG_EVENT_START:
+            case Media.SONG_EVENT_SKIP_FORWARD:
+            case Media.SONG_EVENT_SKIP_BACKWARD:
+            case Media.SONG_EVENT_PAUSE:
+            case Media.SONG_EVENT_STOP:
+            case Media.SONG_EVENT_RESUME:
+            case Media.SONG_EVENT_PLAYBACK_NOTIFY:
+                checkpointReportedPosition(
+                    contentRefId,
+                    songEvent,
+                    playbackPosition
+                );
+                break;
+
+            case Media.SONG_EVENT_COMPLETE:
+                onTrackChanged();
+                break;
+        }
+    }
+
+    private function checkpointReportedPosition(
+        contentRefId as Object,
+        songEvent as Media.SongEvent,
+        playbackPosition as Number or Media.PlaybackPosition
+    ) as Void {
+        if (playbackPosition instanceof Number) {
+            var position = playbackPosition as Number;
+            if (position >= 0) {
+                onResumeCheckpoint(position);
+                return;
+            }
+        }
+
+        $.am().logger().warn("[PlaybackSession] Ignoring event without a valid numeric position", {
+            "event" => songEvent,
+            "playbackPosition" => playbackPosition,
+            "contentRefId" => contentRefId
+        });
+    }
+
     // Where would we go?
     private function peekChapter(step as Integer) as Number? {
         var chapters = _playlist.getCurrentAsset().getChapters();
@@ -95,4 +148,3 @@ class PlaybackSession {
         };
     }
 }
-

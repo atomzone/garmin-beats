@@ -10,11 +10,12 @@ var _am as ApplicationManager?;
 class AppEntry extends App.AudioContentProviderApp {
 
     private var _state as AppState;
+    private var _syncDelegate as SyncManager?;
 
     function initialize() {
         App.AudioContentProviderApp.initialize();
 
-        _am = new ApplicationManager();
+        am();
         _state = new AppState();
     }
 
@@ -40,8 +41,13 @@ class AppEntry extends App.AudioContentProviderApp {
         return new PlaybackProvider(playerPlaylist, session);
     }
 
+    // the system asks for the delegate per callback; onStopSync must reach the one running the sync
     function getSyncDelegate() as Comm.SyncDelegate? {
-        return new SyncManager();
+        if (_syncDelegate == null) {
+            _syncDelegate = new SyncManager();
+        }
+
+        return _syncDelegate;
     }
 
     function getPlaybackConfigurationView() as [Ui.Views] or [Ui.Views, Ui.InputDelegates] {
@@ -54,7 +60,7 @@ class AppEntry extends App.AudioContentProviderApp {
 
     function getProviderIconInfo() as Media.ProviderIconInfo? {
         return new Media.ProviderIconInfo(
-            $.Rez.Drawables.ProviderIcon, Toybox.Graphics.COLOR_ORANGE
+            $.Rez.Drawables.AppIcon, Toybox.Graphics.COLOR_ORANGE
         );
     }
 
@@ -64,6 +70,7 @@ class AppEntry extends App.AudioContentProviderApp {
     }
 }
 
+// AppEntry primes the manager through this function; the null check is the lazy fallback.
 function am() as ApplicationManager {
     if (_am == null) {
         _am = new ApplicationManager();

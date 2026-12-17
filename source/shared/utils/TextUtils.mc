@@ -49,7 +49,7 @@ class StringUtils {
         // Iterate characters directly
         var chars = input.toCharArray();
 
-        for (var i = 0; i < chars.size(); i++) {
+        for (var i = 0, limit = chars.size(); i < limit; i++) {
 
             // XOR current byte/char into hash
             hash = hash ^ chars[i].toNumber();

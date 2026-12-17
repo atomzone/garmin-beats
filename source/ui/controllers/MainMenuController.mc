@@ -1,4 +1,3 @@
-using Toybox.Application as App;
 using Toybox.Media as Media;
 using Toybox.WatchUi as Ui;
 import Toybox.Lang;
@@ -61,31 +60,19 @@ class MainMenuController extends Ui.Menu2InputDelegate {
                 _transition
             );
 
-        } 
-        // fetch playlist.json and build navigation
-        else if (id == :GetGhPlaylists) {
-            var loader = new AudioResourceLoader(getPlaylistUrl());
-
-            _overlay.begin(:GetPlaylists, "Fetching Gh playlists");
-            loader.fetchPlaylists(method(:displayPlaylists));
-        } 
-        else if (id == :GetWhPlaylists) {
-            var loader = new AudioResourceLoader("https://webhook.site/57d0ad3b-fbcb-4d6b-ae5b-5d4276d97a0a");
-
-            _overlay.begin(:GetPlaylists, "Fetching Wh playlists");
-            loader.fetchPlaylists(method(:displayPlaylists));
+        } else if (id == :ContentProviders) {
+            var providers = $.am().configuration().getContentProviders();
+            Ui.pushView(
+                new ContentProviderMenuView(providers),
+                new ContentProviderController(providers),
+                _transition
+            );
         }
-        else if (id == :GetTracks) {
-            var loader = new AudioResourceLoader("https://atomzone.github.io/static/tracks.json");
-
-            _overlay.begin(:GetTracks, "Fetching tracks");
-            loader.fetchResources(method(:displayResources));
-        } 
         // push settings view
         else if (id == :Settings) {
 
             Ui.pushView(
-                new $.Rez.Menus.SettingsMenu(), 
+                new $.Rez.Menus.SettingsMenu(),
                 new $.SettingsMenuController(_state), 
                 _transition
             );
@@ -93,8 +80,6 @@ class MainMenuController extends Ui.Menu2InputDelegate {
         // push logs view
         else if (id == :Logs) {
             var logs = $.am().getLogs();
-            System.println(logs);
-
             var view;
 
             try {
@@ -114,48 +99,5 @@ class MainMenuController extends Ui.Menu2InputDelegate {
             );
         }
     }
-    
-    function displayResources(result as Object?, error as String?) as Void {
-        _overlay.end(:GetTracks);
 
-        if (error != null) {
-            MessageUtils.show(error);
-            $.am().logger().warn("[displayResources]", { "error" => error });
-            return;
-        }
-
-        var resources = result as Array<AudioResource>;
-
-        Ui.pushView(
-            new ResourceView(resources),
-            new ResourceInputController(resources),
-            _transition
-        );
-    }
-
-    function displayPlaylists(result as Object?, error as String?) as Void {
-        _overlay.end(:GetPlaylists);
-
-        if (error != null) {
-            MessageUtils.show(error);
-            $.am().logger().warn("[displayPlaylists]", { "error" => error });
-            return;
-        }
-
-        var playlists = result as Array<PlaylistResource>;
-        
-        Ui.pushView(
-            new PlaylistSyncView(playlists, AppStores.playlists.getIds()),
-            new PlaylistSyncController(playlists),
-            _transition
-        );
-    }
-
-    private function getPlaylistUrl() as String {
-        try {
-            return App.Properties.getValue("playlistSourceUrl") as String;
-        } catch (e) {
-            return "https://atomzone.github.io/static/playlists.json";
-        }
-    }
 }
