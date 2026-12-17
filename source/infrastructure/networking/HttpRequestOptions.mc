@@ -1,5 +1,7 @@
+using Toybox.Application as App;
 using Toybox.Communications as Comm;
 using Toybox.Media as Media;
+using Toybox.System as System;
 import Toybox.Lang;
 
 class HttpRequestOptions {
@@ -7,7 +9,7 @@ class HttpRequestOptions {
 
     function initialize() {
         self.options[:headers] = {
-            "x-atom" => "Garmin-Beats/1.0"
+            "x-atom" => generateUserAgent()
         };
     }
 
@@ -48,7 +50,26 @@ class HttpRequestOptions {
         return self.audio();
     }
 
-    private function setHeader(key as String, value as Number) as Void {
+    private function generateUserAgent() as String {
+        var settings = System.getDeviceSettings();
+
+        return Lang.format(
+            "$1$/$2$ (device=$3$; firmware=$4$; runtime=$5$; language=$6$; screen=$7$:$8$x$9$)",
+            [
+                App.loadResource($.Rez.Strings.AppName) as String,
+                "1.0",
+                settings.partNumber,
+                Lang.format("$1$.$2$", settings.firmwareVersion),
+                Lang.format("$1$.$2$.$3$", settings.monkeyVersion),
+                settings.systemLanguage.toString(),
+                settings.screenShape.toString(),
+                settings.screenWidth,
+                settings.screenHeight
+            ]
+        );
+    }
+
+    private function setHeader(key as String, value as Number or String) as Void {
         var headers = self.options[:headers] as Dictionary;
         headers[key] = value;
     }
